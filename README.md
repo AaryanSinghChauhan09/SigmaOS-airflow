@@ -1,16 +1,31 @@
 # SigmaOS-airflow
 
-GitHub description is a placeholder; component scope remains unclassified.
+Minimal DAG runner for SigmaOS — data engineering component.
 
-- **Category:** Data Engineering
-- **Engine:** data_engineering
-- **Language:** Rust
+DAGs live in `$SIGMAOS_AIRFLOW_DAGS` (default
+`~/.local/share/sigmaos/airflow/dags`) as directories containing an
+executable `run.sh`. Run state is recorded under
+`$SIGMAOS_AIRFLOW_STATE` (default `~/.local/state/sigmaos/airflow`).
+
+## Usage
+
+```bash
+sigmaos-airflow list          # list available DAGs
+sigmaos-airflow run NAME      # run a DAG
+sigmaos-airflow status        # show recorded run state
+sigmaos-airflow paths         # show DAG/state directories
+```
 
 ## Build & Test
 
 ```sh
 cargo build
 cargo test
+cargo clippy
 ```
+
+## License
+
+GPL-3.0-or-later
 
 Part of the SigmaOS multi-repository component ecosystem.
