@@ -10,6 +10,7 @@ name = "airflow"
 path = "src/lib.rs"
 
 [dependencies]
+clap = { version = "4", features = ["derive"] }
 thiserror = "1"
 
 [dev-dependencies]
