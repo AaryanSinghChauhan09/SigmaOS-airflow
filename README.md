@@ -29,3 +29,7 @@ cargo clippy
 GPL-3.0-or-later
 
 Part of the SigmaOS multi-repository component ecosystem.
+
+## See Also
+
+- [SigmaOS-airbyte](../SigmaOS-airbyte/README.md) — data integration- [SigmaOS-nifi](../SigmaOS-nifi/README.md) — dataflow automation
