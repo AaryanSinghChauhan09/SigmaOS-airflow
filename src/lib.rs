@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-airflow — minimal DAG runner for SigmaOS.
 //!
 //! DAGs live in `$SIGMAOS_AIRFLOW_DAGS` (default
