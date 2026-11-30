@@ -264,4 +264,56 @@ mod tests {
         assert!(matches!(run_dag(&dags, &state, "../x"), Err(AirflowError::InvalidName(_))));
         let _ = fs::remove_dir_all(&tmp);
     }
+
+    #[test]
+    fn test_dag_state_default() {
+        let tmp = std::env::temp_dir().join(format!("sigmaos-airflow-state-{}", std::process::id()));
+        let state = tmp.join("state");
+        let dag_state = dag_state(&state, "nonexistent");
+        assert_eq!(dag_state.name, "nonexistent");
+        assert!(dag_state.status.is_none());
+        assert!(dag_state.last_run.is_none());
+        let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn test_run_status_display() {
+        assert_eq!(format!("{:?}", RunStatus::Success), "Success");
+        assert_eq!(format!("{:?}", RunStatus::Failed), "Failed");
+    }
+
+    #[test]
+    fn test_component_lifecycle() {
+        let mut component = Component::new();
+        assert!(!component.is_ready());
+        assert!(component.run().is_err());
+
+        component.init().unwrap();
+        assert!(component.is_ready());
+        assert!(component.run().is_ok());
+
+        component.reset();
+        assert!(!component.is_ready());
+        assert!(component.run().is_err());
+    }
+
+    #[test]
+    fn test_invalid_dag_names() {
+        assert!(!valid_dag_name(""));
+        assert!(!valid_dag_name("a/b"));
+        assert!(!valid_dag_name("a b"));
+        assert!(!valid_dag_name(".."));
+        assert!(!valid_dag_name("a".repeat(65).as_str()));
+        assert!(!valid_dag_name("a@b"));
+        assert!(!valid_dag_name("a$b"));
+    }
+
+    #[test]
+    fn test_valid_dag_names() {
+        assert!(valid_dag_name("daily_etl"));
+        assert!(valid_dag_name("job-1"));
+        assert!(valid_dag_name("job_1"));
+        assert!(valid_dag_name("job1"));
+        assert!(valid_dag_name("JOB-1"));
+    }
 }
