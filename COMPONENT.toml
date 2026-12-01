@@ -3,7 +3,7 @@ name = "SigmaOS-airflow"
 tier = 2
 stability = "scaffold"
 language = "rust"
-description = "GitHub description is a placeholder; component scope remains unclassified."
+description = "SigmaOS-airflow — minimal DAG runner for SigmaOS."
 upstream = []
 
 [contract]
