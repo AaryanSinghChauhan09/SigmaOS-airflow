@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-airflow"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 description = "SigmaOS-airflow — minimal DAG runner for SigmaOS."
 upstream = []
