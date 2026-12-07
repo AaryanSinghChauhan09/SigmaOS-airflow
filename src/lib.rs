@@ -65,8 +65,10 @@ pub fn dags_dir() -> PathBuf {
     if let Some(d) = std::env::var_os("SIGMAOS_AIRFLOW_DAGS") {
         return PathBuf::from(d);
     }
-    dirs_home()
-        .map(|h| h.join(".local/share/sigmaos/airflow/dags"))
+    std::env::var_os("XDG_DATA_HOME")
+        .map(PathBuf::from)
+        .or_else(dirs_home_data)
+        .map(|h| h.join("sigmaos/airflow/dags"))
         .unwrap_or_else(|| PathBuf::from("dags"))
 }
 
@@ -75,13 +77,23 @@ pub fn state_dir() -> PathBuf {
     if let Some(d) = std::env::var_os("SIGMAOS_AIRFLOW_STATE") {
         return PathBuf::from(d);
     }
-    dirs_home()
-        .map(|h| h.join(".local/state/sigmaos/airflow"))
+    std::env::var_os("XDG_STATE_HOME")
+        .map(PathBuf::from)
+        .or_else(dirs_home_state)
+        .map(|h| h.join("sigmaos/airflow"))
         .unwrap_or_else(|| PathBuf::from("state"))
 }
 
-fn dirs_home() -> Option<PathBuf> {
-    std::env::var_os("HOME").map(PathBuf::from)
+fn dirs_home_data() -> Option<PathBuf> {
+    std::env::var_os("HOME")
+        .map(PathBuf::from)
+        .map(|h| h.join(".local/share"))
+}
+
+fn dirs_home_state() -> Option<PathBuf> {
+    std::env::var_os("HOME")
+        .map(PathBuf::from)
+        .map(|h| h.join(".local/state"))
 }
 
 fn state_file(state: &Path, name: &str) -> PathBuf {
@@ -260,14 +272,21 @@ mod tests {
         assert_eq!(dag_state(&state, "ok").status, Some(RunStatus::Success));
         assert_eq!(dag_state(&state, "bad").status, Some(RunStatus::Failed));
         assert!(dag_state(&state, "ok").last_run.is_some());
-        assert!(matches!(run_dag(&dags, &state, "missing"), Err(AirflowError::NotFound(_))));
-        assert!(matches!(run_dag(&dags, &state, "../x"), Err(AirflowError::InvalidName(_))));
+        assert!(matches!(
+            run_dag(&dags, &state, "missing"),
+            Err(AirflowError::NotFound(_))
+        ));
+        assert!(matches!(
+            run_dag(&dags, &state, "../x"),
+            Err(AirflowError::InvalidName(_))
+        ));
         let _ = fs::remove_dir_all(&tmp);
     }
 
     #[test]
     fn test_dag_state_default() {
-        let tmp = std::env::temp_dir().join(format!("sigmaos-airflow-state-{}", std::process::id()));
+        let tmp =
+            std::env::temp_dir().join(format!("sigmaos-airflow-state-{}", std::process::id()));
         let state = tmp.join("state");
         let dag_state = dag_state(&state, "nonexistent");
         assert_eq!(dag_state.name, "nonexistent");

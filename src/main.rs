@@ -51,7 +51,9 @@ fn main() {
                 println!(
                     "  {n:24} status={:?} last_run={}",
                     st.status,
-                    st.last_run.map(|t| t.to_string()).unwrap_or_else(|| "never".into())
+                    st.last_run
+                        .map(|t| t.to_string())
+                        .unwrap_or_else(|| "never".into())
                 );
             }
         }
