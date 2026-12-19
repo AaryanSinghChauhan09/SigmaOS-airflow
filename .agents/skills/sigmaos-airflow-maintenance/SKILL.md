@@ -1,6 +1,6 @@
 ---
 name: sigmaos-airflow-maintenance
-description: Maintain SigmaOS-airflow (system): SigmaOS-airflow — minimal DAG runner for SigmaOS.
+description: "Maintain SigmaOS-airflow (system): SigmaOS-airflow — minimal DAG runner for SigmaOS."
 ---
 
 # SigmaOS-airflow Maintenance & Parity Skill
