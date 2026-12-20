@@ -32,4 +32,4 @@ Part of the SigmaOS multi-repository component ecosystem.
 
 ## See Also
 
-- [SigmaOS-airbyte](../SigmaOS-airbyte/README.md) — data integration- [SigmaOS-nifi](../SigmaOS-nifi/README.md) — dataflow automation
+- [SigmaOS-airbyte](https://github.com/AaryanSinghChauhan09/SigmaOS-airbyte) — data integration- [SigmaOS-nifi](https://github.com/AaryanSinghChauhan09/SigmaOS-nifi) — dataflow automation
