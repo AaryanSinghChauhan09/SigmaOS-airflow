@@ -7,7 +7,7 @@ description = "SigmaOS-airflow — minimal DAG runner for SigmaOS."
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-airflow"]
 depends_on = []
 
 [maturity]
