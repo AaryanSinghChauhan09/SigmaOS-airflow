@@ -4,7 +4,7 @@ SigmaOS-airflow — minimal DAG runner for SigmaOS
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-airflow`
 - **Maturity:** Implemented
 - **Language:** rust
 
