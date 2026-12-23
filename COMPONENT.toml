@@ -3,7 +3,7 @@ name = "SigmaOS-airflow"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS-airflow — minimal DAG runner for SigmaOS."
+description = "Minimal DAG runner for SigmaOS."
 license = "GPL-3.0-or-later"
 upstream = []
 

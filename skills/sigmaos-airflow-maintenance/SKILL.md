@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-airflow` code, tests, manifests, or d
 |-------|-------|
 | **Name** | `SigmaOS-airflow` |
 | **Kebab** | `airflow` |
-| **Description** | SigmaOS-airflow — minimal DAG runner for SigmaOS. |
+| **Description** | Minimal DAG runner for SigmaOS. |
 | **Version** | 0.1.0 |
 | **Kind** | component |
 | **Category** | Utilities |

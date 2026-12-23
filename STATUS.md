@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS-airflow — minimal DAG runner for SigmaOS.
+- **Description:** Minimal DAG runner for SigmaOS.
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-airflow` · Version `0.1.0` · Kind `data_engineering` · Category `Data Engineering`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

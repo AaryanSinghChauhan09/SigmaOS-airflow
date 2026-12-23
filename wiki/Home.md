@@ -1,10 +1,10 @@
 # SigmaOS-airflow
 
-SigmaOS-airflow — minimal DAG runner for SigmaOS.
+Minimal DAG runner for SigmaOS.
 
 ## Overview
 
-`SigmaOS-airflow` — SigmaOS-airflow — minimal DAG runner for SigmaOS. It follows the fleet-wide
+`SigmaOS-airflow` — Minimal DAG runner for SigmaOS. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
